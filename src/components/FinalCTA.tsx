@@ -1,20 +1,32 @@
 import { useState, type FormEvent } from 'react'
-import { ArrowRight, Loader2 } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { Florals, Reveal, SectionTitle } from './ui'
-import { img } from '../data/content'
-import { submitLead, type LeadResult } from '../services/leads'
+import { img, WHATSAPP_NUMBER } from '../data/content'
+
+function buildWhatsAppUrl(name: string, email: string) {
+  const lines = [
+    'Olá! Quero entrar para a lista de interesse do Mil Vezes Sim e receber o link.',
+    '',
+    `Nome: ${name}`,
+    `E-mail: ${email}`,
+  ]
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`
+}
 
 export function FinalCTA() {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
-  const [loading, setLoading] = useState(false)
-  const [result, setResult] = useState<LeadResult | null>(null)
+  const [whatsAppUrl, setWhatsAppUrl] = useState<string | null>(null)
 
-  const onSubmit = async (e: FormEvent) => {
+  const onSubmit = (e: FormEvent) => {
     e.preventDefault()
-    setLoading(true); setResult(null)
-    setResult(await submitLead({ name: name.trim() || undefined, email: email.trim() }))
-    setLoading(false)
+    const cleanName = name.trim()
+    const cleanEmail = email.trim()
+    if (!cleanName || !cleanEmail) return
+
+    const url = buildWhatsAppUrl(cleanName, cleanEmail)
+    setWhatsAppUrl(url)
+    window.open(url, '_blank', 'noopener,noreferrer')
   }
 
   const input = 'w-full rounded-full border border-gold/40 bg-white px-5 py-3 text-sm text-cocoa outline-none placeholder:text-cocoa/50 focus:border-wine focus:ring-2 focus:ring-wine/20'
@@ -27,26 +39,32 @@ export function FinalCTA() {
             <SectionTitle kicker="Lista de interesse" center={false} script="Mil momentos, mil histórias e um grande SIM.">
               Seu SIM tem uma história. Vamos viver essa jornada juntas?
             </SectionTitle>
-            <p className="mt-6 max-w-lg font-serif text-lg italic sm:text-xl">Entre para a lista de interesse e seja uma das primeiras a conhecer o Mil Vezes Sim.</p>
+            <p className="mt-6 max-w-lg font-serif text-lg italic sm:text-xl">Entre para a lista de interesse e receba o link para conhecer o Mil Vezes Sim.</p>
 
-            {result?.status === 'success' ? (
-              <p role="status" className="mt-8 rounded-2xl bg-blush/50 p-6 font-serif text-2xl italic text-wine">Pronto! Você está na lista. Avisaremos assim que lançarmos. ♡</p>
+            {whatsAppUrl ? (
+              <div role="status" className="mt-8 space-y-4 rounded-2xl bg-blush/50 p-6">
+                <p className="font-serif text-2xl italic text-wine">Quase lá! Envie a mensagem no WhatsApp para entrar na lista e receber o link. ♡</p>
+                <div className="flex flex-wrap items-center gap-4">
+                  <a href={whatsAppUrl} target="_blank" rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full bg-wine px-6 py-3 text-[0.68rem] font-medium uppercase tracking-[0.2em] text-cream transition hover:-translate-y-0.5 hover:bg-wine/90">
+                    Abrir WhatsApp novamente <ArrowRight size={14} aria-hidden />
+                  </a>
+                  <button type="button" onClick={() => setWhatsAppUrl(null)} className="text-xs uppercase tracking-[0.15em] text-wine underline">
+                    Editar dados
+                  </button>
+                </div>
+              </div>
             ) : (
               <form onSubmit={onSubmit} className="mt-8 grid max-w-lg gap-3 sm:grid-cols-2">
-                <label className="sr-only" htmlFor="lead-name">Seu nome (opcional)</label>
-                <input id="lead-name" value={name} onChange={e => setName(e.target.value)} autoComplete="given-name" placeholder="Seu nome (opcional)" className={input} />
+                <label className="sr-only" htmlFor="lead-name">Seu nome</label>
+                <input id="lead-name" required value={name} onChange={e => setName(e.target.value)} autoComplete="given-name" placeholder="Seu nome" className={input} />
                 <label className="sr-only" htmlFor="lead-email">Seu e-mail</label>
                 <input id="lead-email" type="email" required value={email} onChange={e => setEmail(e.target.value)} autoComplete="email" placeholder="Seu melhor e-mail" className={input} />
-                <button type="submit" disabled={loading}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-wine px-6 py-3.5 text-[0.68rem] font-medium uppercase tracking-[0.2em] text-cream transition hover:-translate-y-0.5 hover:bg-wine/90 disabled:opacity-70 sm:col-span-2 sm:w-auto sm:justify-self-start sm:px-7 sm:text-[0.7rem] sm:tracking-[0.25em]">
-                  {loading && <Loader2 className="animate-spin" size={16} aria-hidden />}
-                  Quero saber quando lançar {!loading && <ArrowRight size={14} aria-hidden />}
+                <button type="submit"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-wine px-6 py-3.5 text-[0.68rem] font-medium uppercase tracking-[0.2em] text-cream transition hover:-translate-y-0.5 hover:bg-wine/90 sm:col-span-2 sm:w-auto sm:justify-self-start sm:px-7 sm:text-[0.7rem] sm:tracking-[0.25em]">
+                  Quero receber o link no WhatsApp <ArrowRight size={14} aria-hidden />
                 </button>
-                <div aria-live="polite" className="text-sm sm:col-span-2">
-                  {result?.status === 'unavailable' && <p className="text-wine">As inscrições na lista de interesse ainda não estão abertas. Seu e-mail não foi registrado — volte em breve!</p>}
-                  {result?.status === 'error' && <p className="text-wine">{result.message}</p>}
-                </div>
-                <p className="text-xs text-cocoa/60 sm:col-span-2">Usaremos seu e-mail apenas para avisar sobre o lançamento. Veja a <a href="#privacidade" className="underline">Política de privacidade</a>.</p>
+                <p className="text-xs text-cocoa/60 sm:col-span-2">Ao enviar, abriremos o WhatsApp com seus dados preenchidos para você receber o link. Veja a <a href="#privacidade" className="underline">Política de privacidade</a>.</p>
               </form>
             )}
           </div>

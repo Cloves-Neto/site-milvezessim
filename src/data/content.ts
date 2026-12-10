@@ -15,3 +15,4 @@ export const navLinks = [
 ]
 
 export const INSTAGRAM_URL = 'https://instagram.com/milvezesim'
+export const WHATSAPP_NUMBER = '5511937045607'
