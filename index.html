@@ -2,14 +2,30 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Mil Vezes Sim — Comunidade e planejamento para noivas</title>
     <meta
       name="description"
       content="Mil Vezes Sim é a rede social e plataforma de planejamento para noivas compartilharem experiências, encontrarem inspiração e organizarem checklist, orçamento e cada detalhe do casamento em um só lugar."
     />
+    <meta
+      name="keywords"
+      content="casamento, noivas, comunidade de noivas, planejamento de casamento, checklist de casamento, orçamento de casamento, contagem regressiva casamento, Mil Vezes Sim"
+    />
+    <meta name="author" content="Mil Vezes Sim" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="theme-color" content="#FAF7F0" />
+    <meta name="application-name" content="Mil Vezes Sim" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Mil Vezes Sim" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <link rel="canonical" href="https://milvezessim.tech/" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    <!-- Open Graph -->
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:site_name" content="Mil Vezes Sim" />
     <meta property="og:title" content="Mil Vezes Sim — Comunidade e planejamento para noivas" />
@@ -20,6 +36,9 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://milvezessim.tech/" />
     <meta property="og:image" content="https://milvezessim.tech/images/veil.jpg" />
+    <meta property="og:image:alt" content="Mil Vezes Sim — Comunidade e planejamento para noivas" />
+
+    <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Mil Vezes Sim — Comunidade e planejamento para noivas" />
     <meta
@@ -27,14 +46,49 @@
       content="Uma comunidade feita para noivas compartilharem experiências, encontrarem inspiração e organizarem cada detalhe do casamento."
     />
     <meta name="twitter:image" content="https://milvezessim.tech/images/veil.jpg" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <meta name="twitter:image:alt" content="Mil Vezes Sim — Comunidade e planejamento para noivas" />
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&family=Pinyon+Script&display=swap"
       rel="stylesheet"
     />
+
+    <!-- Structured Data (JSON-LD for Google Search) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://milvezessim.tech/#organization",
+            "name": "Mil Vezes Sim",
+            "url": "https://milvezessim.tech/",
+            "logo": "https://milvezessim.tech/pwa-512x512.png",
+            "sameAs": ["https://instagram.com/milvezesim"]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://milvezessim.tech/#website",
+            "url": "https://milvezessim.tech/",
+            "name": "Mil Vezes Sim",
+            "inLanguage": "pt-BR",
+            "publisher": { "@id": "https://milvezessim.tech/#organization" }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "Mil Vezes Sim",
+            "applicationCategory": "LifestyleApplication",
+            "operatingSystem": "Web, iOS, Android",
+            "url": "https://app.milvezessim.tech/",
+            "description": "Rede social e plataforma de planejamento para noivas com feed, comunidade, checklist inteligente, controle financeiro, orçamentos coletivos e cronograma do Dia C.",
+            "inLanguage": "pt-BR"
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
