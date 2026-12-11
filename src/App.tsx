@@ -3,6 +3,7 @@ import { Header } from './components/Header'
 import { Hero } from './components/Hero'
 import { Manifesto } from './components/Manifesto'
 import { Features } from './components/Features'
+import { AppShowcase } from './components/AppShowcase'
 import { Community } from './components/Community'
 const Gamification = lazy(() => import('./components/Gamification').then(m => ({ default: m.Gamification })))
 import { FinalCTA } from './components/FinalCTA'
@@ -17,6 +18,7 @@ export default function App() {
         <Hero />
         <Manifesto />
         <Features />
+        <AppShowcase />
         <Community />
         <Suspense fallback={<section id="desafios" className="min-h-[60rem] bg-cream" />}><Gamification /></Suspense>
         <FinalCTA />

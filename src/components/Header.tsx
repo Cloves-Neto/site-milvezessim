@@ -20,7 +20,7 @@ export function Header() {
           {navLinks.map(l => (
             <li key={l.href}><a href={l.href} className="whitespace-nowrap text-[0.65rem] uppercase tracking-[0.2em] text-cocoa transition-colors hover:text-wine lg:text-[0.68rem] lg:tracking-[0.25em]">{l.label}</a></li>
           ))}
-          <li><a href="#lista" className="whitespace-nowrap rounded-full bg-wine px-4 py-2.5 text-[0.63rem] uppercase tracking-[0.18em] text-cream transition hover:bg-wine/90 lg:px-5 lg:text-[0.65rem] lg:tracking-[0.2em]">Quero fazer parte</a></li>
+          <li><a href="https://app.milvezessim.tech" className="whitespace-nowrap rounded-full bg-wine px-4 py-2.5 text-[0.63rem] uppercase tracking-[0.18em] text-cream transition hover:bg-wine/90 lg:px-5 lg:text-[0.65rem] lg:tracking-[0.2em]">Conhecer</a></li>
         </ul>
         <button className="p-2 text-wine dxs:hidden" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="menu-mobile" aria-label={open ? 'Fechar menu' : 'Abrir menu'}>
           {open ? <X /> : <Menu />}
@@ -31,7 +31,7 @@ export function Header() {
           {navLinks.map(l => (
             <li key={l.href}><a onClick={() => setOpen(false)} href={l.href} className="block py-3 font-serif text-2xl text-wine">{l.label}</a></li>
           ))}
-          <li className="pt-3"><a onClick={() => setOpen(false)} href="#lista" className="block rounded-full bg-wine py-3 text-center text-cream">Quero fazer parte</a></li>
+          <li className="pt-3"><a onClick={() => setOpen(false)} href="https://app.milvezessim.tech" className="block rounded-full bg-wine py-3 text-center text-cream">Conhecer</a></li>
         </ul>
       </div>
     </header>

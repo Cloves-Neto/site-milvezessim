@@ -29,8 +29,8 @@ export function Hero() {
                 Uma comunidade feita para compartilhar histórias, viver experiências, trocar ideias e aproveitar cada momento da jornada até o tão esperado <strong className="font-semibold text-wine">SIM</strong>.
               </p>
               <div className="mx-auto mt-8 flex w-full max-w-xs flex-col justify-center gap-3 sm:mx-0 sm:max-w-none sm:flex-row dxs:justify-start">
-                <Button href="#lista" className="w-full sm:w-auto">Quero fazer parte <ArrowRight size={14} aria-hidden /></Button>
-                <Button href="#manifesto" variant="ghost" className="w-full sm:w-auto">Descobrir a comunidade</Button>
+                <Button href="https://app.milvezessim.tech" className="w-full sm:w-auto">Conhecer <ArrowRight size={14} aria-hidden /></Button>
+                <Button href="#app" variant="ghost" className="w-full sm:w-auto">Ver telas do app</Button>
               </div>
             </div>
 
