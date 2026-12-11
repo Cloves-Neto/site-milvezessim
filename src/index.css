@@ -1,74 +1,184 @@
 @import "tailwindcss";
 
 @theme {
-  --color-blush: #F2DCD8;
-  --color-rose: #E8C3BE;
-  --color-wine: #7E2A35;
-  --color-cream: #FBF6EF;
-  --color-champagne: #F5EBDD;
-  --color-cocoa: #5E4A44;
+  --color-olive: #5D6443;
+  --color-sage: #909873;
+  --color-rose: #E9C3BA;
+  --color-blush: #F4E1DC;
+  --color-wine: #7F2F38;
+  --color-wine-deep: #4E1C23;
+  --color-champagne: #F3E8D6;
+  --color-cream: #FAF7F0;
+  --color-cocoa: #584842;
+  --color-muted: #8A7B74;
   --color-gold: #B39A62;
-  --color-sage: #919B72;
-  --color-olive: #5B6347;
+
   --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-sans: "DM Sans", system-ui, sans-serif;
   --font-hand: "Pinyon Script", cursive;
 
-  /* Breakpoints: xsm 376 · sm 640 · md 768 · dxs 960 (desktop small) · lg 1024 · xl 1280 · 2xl 1536 */
   --breakpoint-xsm: 23.5rem;
   --breakpoint-dxs: 60rem;
 }
 
-html { scroll-behavior: smooth; overflow-x: clip; }
-body { @apply bg-cream text-cocoa font-sans antialiased; overflow-x: clip; }
-img { max-width: 100%; }
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
 
-/* Papel aquarelado */
-.paper {
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
   background-color: var(--color-cream);
-  background-image:
-    radial-gradient(ellipse at 15% 10%, rgba(232, 195, 190, .45), transparent 45%),
-    radial-gradient(ellipse at 85% 90%, rgba(145, 155, 114, .14), transparent 45%);
+  color: var(--color-cocoa);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: clip;
 }
 
-/* Moldura em arco (estilo convite) */
-.arch { border-radius: 999px 999px 0.5rem 0.5rem; overflow: hidden; }
-.arch-frame { @apply relative p-2 border border-gold/50; border-radius: 999px 999px .75rem .75rem; }
-
-/* Cartão com borda ondulada no topo */
-.scallop {
-  -webkit-mask: radial-gradient(28px at 50% 0, #0000 98%, #000) 50% / 56px 100%;
-          mask: radial-gradient(28px at 50% 0, #0000 98%, #000) 50% / 56px 100%;
+img {
+  max-width: 100%;
 }
 
-/* Título pequeno caixa alta espaçado */
-.kicker { @apply font-serif text-xs uppercase tracking-[0.35em] text-cocoa; }
-
-.divider { @apply flex items-center gap-4 text-gold; }
-.divider::before, .divider::after { content: ""; @apply h-px flex-1 bg-gold/40; }
-
-.florals {
-  mix-blend-mode: multiply;
-  filter: brightness(1.06) contrast(1.05);
-  pointer-events: none;
-  user-select: none;
+/* Editorial kicker */
+.kicker {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-olive);
 }
 
-.polaroid {
-  @apply bg-white p-2.5 pb-10 shadow-[0_10px_30px_-12px_rgba(105,83,77,0.3)] transition-transform duration-500;
+/* Tactile press feedback (Emil Kowalski design engineering) */
+.pressable {
+  touch-action: manipulation;
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease;
 }
-.tape { @apply absolute -top-3 left-1/2 h-6 w-20 -translate-x-1/2 rotate-[-3deg] bg-champagne/80 shadow-sm; }
 
-.reveal { opacity: 0; transform: translateY(24px); transition: opacity .9s ease, transform .9s ease; }
-.reveal.is-visible { opacity: 1; transform: none; }
+.pressable:active {
+  transform: scale(0.97);
+}
 
-@keyframes floaty { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-8px) } }
-.floaty { animation: floaty 6s ease-in-out infinite; }
-@keyframes sway { 0%,100% { transform: rotate(0) } 50% { transform: rotate(1.5deg) } }
-.sway { animation: sway 9s ease-in-out infinite; transform-origin: bottom left; }
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary-hover:hover {
+    background-color: #6B242D;
+    box-shadow: 0 14px 32px -12px rgba(78, 28, 35, 0.5);
+  }
+
+  .btn-ghost-hover:hover {
+    background-color: rgba(243, 232, 214, 0.75);
+    border-color: rgba(127, 47, 56, 0.4);
+  }
+
+  .card-lift {
+    transition: transform 220ms var(--ease-out), border-color 200ms ease, box-shadow 220ms var(--ease-out);
+  }
+
+  .card-lift:hover {
+    transform: translateY(-3px);
+  }
+}
+
+/* Scroll reveal: transform + opacity only, strong ease-out */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 460ms var(--ease-out),
+    transform 460ms var(--ease-out);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hero choreographed entrance */
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-enter {
+  opacity: 0;
+  animation: hero-enter 520ms var(--ease-out) forwards;
+}
+
+.hero-d1 { animation-delay: 60ms; }
+.hero-d2 { animation-delay: 130ms; }
+.hero-d3 { animation-delay: 190ms; }
+.hero-d4 { animation-delay: 260ms; }
+
+/* Editorial clip-path photo reveal */
+@keyframes clip-reveal {
+  from {
+    clip-path: inset(0 0 14% 0 round 2rem);
+    opacity: 0.4;
+    transform: scale(1.04);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 2rem);
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.hero-photo-reveal {
+  animation: clip-reveal 780ms var(--ease-in-out) forwards;
+}
+
+/* Hide scrollbars cleanly for horizontal pills on mobile */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
-  .floaty, .sway { animation: none; }
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .hero-enter {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  .hero-photo-reveal {
+    animation: none;
+    clip-path: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .pressable:active {
+    transform: none;
+  }
 }
